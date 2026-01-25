@@ -643,3 +643,25 @@ qemu-system-riscv64 -nographic -machine virt \
 下载我给出的 `rootfs`.
 
 根据 5.3 的方法操作, 然后根据 5.4 直接启动.
+
+## 7 可选功能包
+
+### 7.1 kmod
+
+这会加入 `insmod`, `rmmod` 这些模块的功能.
+
+```bash
+tar -xf kmod-33.tar.xz
+cd kmod-33
+./configure --host=riscv64-unknown-linux-gnu \
+            --prefix=/usr \
+            --bindir=/bin \
+            --sysconfdir=/etc \
+            --with-zlib=no \
+            --with-xz=no \
+            --with-zstd=no \
+            --with-openssl=no \
+            --disable-manpages
+make -j$(nproc)
+sudo make DESTDIR=${LFS} install
+```
